@@ -14,14 +14,11 @@ class RegistrationController extends Controller
 {
     public function store(Request $request, Event $event): RedirectResponse
     {
-        abort_unless($event->published && $event->starts_at->isFuture(), 404);
+        abort_unless($event->isPubliclyVisible(), 404);
         $request->merge(['email' => mb_strtolower(trim((string) $request->input('email')))]);
 
         DB::transaction(function () use ($request, $event): void {
-            $lockedEvent = Event::query()->lockForUpdate()->findOrFail($event->id);
-            if (! $lockedEvent->published || ! $lockedEvent->starts_at->isFuture()) {
-                abort(404);
-            }
+            $lockedEvent = Event::query()->publiclyVisible()->lockForUpdate()->findOrFail($event->id);
 
             $data = Validator::make($request->all(), [
                 'name' => ['required', 'string', 'max:255'],

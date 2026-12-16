@@ -19,8 +19,7 @@ class EventController extends Controller
 
         $events = Event::query()
             ->withCount('registrations')
-            ->where('published', true)
-            ->where('starts_at', '>', now())
+            ->publiclyVisible()
             ->when($filters['month'] ?? null, function ($query, string $month): void {
                 $date = Carbon::createFromFormat('Y-m', $month);
                 $query->whereBetween('starts_at', [$date->copy()->startOfMonth(), $date->copy()->endOfMonth()]);
@@ -34,7 +33,7 @@ class EventController extends Controller
 
     public function publicShow(Event $event): View
     {
-        abort_unless($event->published && $event->starts_at->isFuture(), 404);
+        abort_unless($event->isPubliclyVisible(), 404);
 
         $event->loadCount('registrations');
 

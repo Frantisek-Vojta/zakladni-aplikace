@@ -16,7 +16,7 @@
         @forelse ($events as $event)
             <x-event-card :event="$event" />
         @empty
-            <p class="muted">Žádné akce nebyly nalezeny.</p>
+            <p class="muted">Žádné publikované budoucí akce neodpovídají výběru. Zkontrolujte publikaci a datum akce, nebo upravte filtry.</p>
         @endforelse
     </section>
 

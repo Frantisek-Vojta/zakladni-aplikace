@@ -19,6 +19,26 @@ class EventRegistrationTest extends TestCase
         $this->get(route('events.public.show', $event))->assertNotFound();
     }
 
+    public function test_unfiltered_public_list_shows_all_upcoming_published_events(): void
+    {
+        Event::factory()->create(['title' => 'Veřejná akce']);
+        Event::factory()->create(['title' => 'Skrytá akce', 'published' => false]);
+        Event::factory()->create(['title' => 'Minulá akce', 'starts_at' => now()->subDay()]);
+
+        $this->get(route('events.public.index'))
+            ->assertOk()
+            ->assertSee('Veřejná akce')
+            ->assertDontSee('Skrytá akce')
+            ->assertDontSee('Minulá akce');
+    }
+
+    public function test_new_event_form_publishes_events_by_default(): void
+    {
+        $this->get(route('events.create'))
+            ->assertOk()
+            ->assertSee('value="1" checked', false);
+    }
+
     public function test_email_can_only_register_once_for_an_event(): void
     {
         $event = Event::factory()->create();
