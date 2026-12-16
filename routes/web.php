@@ -3,6 +3,8 @@
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\EnrollmentController;
+use App\Http\Controllers\EventController;
+use App\Http\Controllers\RegistrationController;
 use App\Http\Controllers\EquipmentController;
 use App\Http\Controllers\LoanController;
 use App\Http\Controllers\ParticipantController;
@@ -26,6 +28,11 @@ use Illuminate\Support\Facades\Route;
  */
 
 Route::redirect('/', '/books');
+
+Route::get('/akce', [EventController::class, 'publicIndex'])->name('events.public.index');
+Route::get('/akce/{event}', [EventController::class, 'publicShow'])->name('events.public.show');
+Route::post('/akce/{event}/registrace', [RegistrationController::class, 'store'])->name('registrations.store');
+Route::resource('events', EventController::class);
 
 // Knihy - plny CRUD.
 // POZOR na poradi: /books/create musi byt DRIV nez /books/{book}, jinak by

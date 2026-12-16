@@ -48,6 +48,14 @@
         .filters a.on { background: #2563eb; color: #fff; }
         .total { font-size: 17px; font-weight: 600; }
         td.num, th.num { text-align: right; }
+        .event-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+        .event-card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 18px; min-width: 0; }
+        .event-card h2 { margin: 8px 0; }
+        .event-card__date { color: #555; font-size: 14px; }
+        .table-scroll { overflow-x: auto; }
+        .success { color: #166534; background: #dcfce7; padding: 10px; border-radius: 6px; }
+        input[type=month], input[type=datetime-local] { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; font: inherit; max-width: 100%; }
+        @media (max-width: 520px) { body { margin: 20px auto; } .filters { align-items: stretch; } .filters label { display: grid; gap: 4px; } table { font-size: 13px; } th, td { padding: 7px 4px; } }
     </style>
 </head>
 <body>
@@ -59,6 +67,7 @@
         <a href="{{ route('tasks.index') }}" class="{{ request()->routeIs('tasks.*') ? 'active' : '' }}">Úkoly</a>
         <a href="{{ route('students.index') }}" class="{{ request()->routeIs('students.*') ? 'active' : '' }}">Studenti</a>
         <a href="{{ route('courses.index') }}" class="{{ request()->routeIs('courses.*') ? 'active' : '' }}">Kurzy</a>
+        <a href="{{ route('events.public.index') }}" class="{{ request()->routeIs('events.public.*') ? 'active' : '' }}">Akce</a>
         <a href="{{ route('participants.index') }}" class="{{ request()->routeIs('participants.*') ? 'active' : '' }}">Účastníci</a>
     </nav>
 
