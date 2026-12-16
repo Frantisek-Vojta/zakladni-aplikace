@@ -3,12 +3,12 @@
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\EnrollmentController;
-use App\Http\Controllers\EventController;
-use App\Http\Controllers\RegistrationController;
 use App\Http\Controllers\EquipmentController;
+use App\Http\Controllers\EventController;
 use App\Http\Controllers\LoanController;
 use App\Http\Controllers\ParticipantController;
 use App\Http\Controllers\ReaderController;
+use App\Http\Controllers\RegistrationController;
 use App\Http\Controllers\ServiceRecordController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\TaskController;
